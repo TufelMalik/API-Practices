@@ -1,17 +1,12 @@
 package com.techquantum.apicallingapp.di
 
-import android.content.Context
-import androidx.room.Room
 import com.techquantum.apicallingapp.local.UserDao
-import com.techquantum.apicallingapp.local.UserDatabase
 import com.techquantum.apicallingapp.models.consts.ApiConsts
-import com.techquantum.apicallingapp.modules.home.ui.HomeViewModel
 import com.techquantum.apicallingapp.remote.api.UserApi
 import com.techquantum.apicallingapp.remote.repository.UserRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory

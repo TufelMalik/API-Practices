@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -21,31 +20,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import com.techquantum.apicallingapp.models.data.ApiStates
+import com.techquantum.apicallingapp.models.data.UserDetailState
 import com.techquantum.apicallingapp.models.response.UserResponseItem
-import com.techquantum.apicallingapp.modules.home.ui.HomeViewModel
 import com.techquantum.apicallingapp.modules.userDetails.components.InfoCard
 import com.techquantum.apicallingapp.modules.userDetails.components.InfoRow
 
 @Composable
 fun HomeDetailsScreen(
     userId: Int,
-    homeViewModel: HomeViewModel = hiltViewModel(),
+    userDetailViewModel: UserDetailViewModel = hiltViewModel(),
     navController: NavHostController
 ) {
     LaunchedEffect(userId) {
-        homeViewModel.getUserById(userId)
+        userDetailViewModel.getUserById(userId)
     }
 
-    val uiState by homeViewModel.apiStates.collectAsStateWithLifecycle()
+    val uiState by userDetailViewModel.uiState.collectAsStateWithLifecycle()
     when (val state = uiState) {
 
-        ApiStates.Idle -> {}
+        UserDetailState.Idle -> {}
 
-        ApiStates.Loading -> {
+        UserDetailState.Loading -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -54,16 +52,16 @@ fun HomeDetailsScreen(
             }
         }
 
-        is ApiStates.Success -> {
+        is UserDetailState.Success -> {
             HomeDetailsScreenContent(
-                user = state.data.firstOrNull() ?: return,
+                user = state.user,
                 onBackClick = {
                     navController.popBackStack()
                 }
             )
         }
 
-        is ApiStates.Error -> {
+        is UserDetailState.Error -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center

@@ -1,6 +1,8 @@
 package com.techquantum.apicallingapp.navigation
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -15,7 +17,8 @@ fun AppNavigation(
 ) {
     NavHost(
         navController = navController,
-        startDestination = HomeNavRoutes.Home
+        startDestination = HomeNavRoutes.Home,
+        modifier = Modifier.padding(innerPadding)
     ){
         homeNavGraph(navController = navController)
 

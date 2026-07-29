@@ -11,15 +11,14 @@ import com.techquantum.apicallingapp.models.response.UserResponseItem
 interface UserDao {
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
-    fun insertUsers(usersList: List<UserResponseItem>)
+    suspend fun insertUsers(usersList: List<UserResponseItem>)
 
     @Query("SELECT * FROM user_response_item")
-    fun getAllUsers(): List<UserResponseItem>
+    suspend fun getAllUsers(): List<UserResponseItem>
 
-    @Query("SELECT * FROM user_response_item WHERE id = :userId")
-    fun getUserById(userId: Int): List<UserResponseItem>
+    @Query("SELECT * FROM user_response_item WHERE id = :userId LIMIT 1")
+    suspend fun getUserById(userId: Int): UserResponseItem?
 
-    @Update
-    fun updateUsers(usersList: List<UserResponseItem>)
-
+    @Query("DELETE FROM user_response_item")
+    suspend fun clearUsers()
 }

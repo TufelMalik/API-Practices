@@ -2,7 +2,7 @@ package com.techquantum.apicallingapp.modules.home.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.techquantum.apicallingapp.models.data.ApiStates
+import com.techquantum.apicallingapp.models.data.UserListState
 import com.techquantum.apicallingapp.remote.repository.UserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -18,28 +18,14 @@ class HomeViewModel @Inject constructor(
     private val repository: UserRepository,
 ) : ViewModel() {
 
-    private var _apiStates: MutableStateFlow<ApiStates> = MutableStateFlow(ApiStates.Idle)
-    val apiStates: StateFlow<ApiStates> = _apiStates.asStateFlow()
+    private var _userListState: MutableStateFlow<UserListState> = MutableStateFlow(UserListState.Idle)
+    val userListState: StateFlow<UserListState> = _userListState.asStateFlow()
 
     fun getAllUsers() {
         viewModelScope.launch(Dispatchers.IO) {
             repository.getAllUsers().collect { users ->
-                _apiStates.update { users }
+                _userListState.update { users }
             }
-        }
-    }
-
-    fun getUserById(userId: Int) {
-        viewModelScope.launch(Dispatchers.IO) {
-            _apiStates.update { ApiStates.Loading }
-
-            repository.getUserById(userId)
-                .onSuccess { result ->
-                    _apiStates.update { ApiStates.Success(listOf(result)) }
-                }
-                .onFailure { exception ->
-                    _apiStates.update { ApiStates.Error(exception.message ?: "Unknown Error") }
-                }
         }
     }
 }

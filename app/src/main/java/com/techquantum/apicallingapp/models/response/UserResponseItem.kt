@@ -3,26 +3,26 @@ package com.techquantum.apicallingapp.models.response
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.SerialName
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Entity(tableName = "user_response_item")
 @Serializable
 data class UserResponseItem(
-    @SerialName("id")
+    @SerializedName("id")
     @PrimaryKey val id: Int? = 0,
-    @SerialName("address")
+    @SerializedName("address")
     val address: Address? = Address(),
-    @SerialName("company")
+    @SerializedName("company")
     val company: Company? = Company(),
-    @SerialName("email")
+    @SerializedName("email")
     val email: String? = "",
-    @SerialName("name")
+    @SerializedName("name")
     val name: String? = "",
-    @SerialName("phone")
+    @SerializedName("phone")
     val phone: String? = "",
-    @SerialName("username")
+    @SerializedName("username")
     val username: String? = "",
-    @SerialName("website")
+    @SerializedName("website")
     val website: String? = ""
 )

@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import com.techquantum.apicallingapp.models.data.ApiStates
+import com.techquantum.apicallingapp.models.data.UserListState
 import com.techquantum.apicallingapp.modules.userDetails.navigation.HomeDetailsNavRoutes
 import androidx.hilt.navigation.compose.hiltViewModel
 
@@ -27,7 +27,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 fun HomeScreen(
     navController: NavHostController, viewModel: HomeViewModel = hiltViewModel()
 ) {
-    val uiStates by viewModel.apiStates.collectAsStateWithLifecycle()
+    val uiStates by viewModel.userListState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         viewModel.getAllUsers()
@@ -43,7 +43,7 @@ fun HomeScreen(
 
 @Composable
 fun HomeScreenContent(
-    uiStates: ApiStates,
+    uiStates: UserListState,
     onUserItemClick: (Int) -> Unit
 ) {
     Column(
@@ -52,11 +52,11 @@ fun HomeScreenContent(
         verticalArrangement = Arrangement.Center
     ) {
         when (uiStates) {
-            ApiStates.Loading -> {
+            UserListState.Loading -> {
                 CircularProgressIndicator()
             }
 
-            is ApiStates.Success -> {
+            is UserListState.Success -> {
                 LazyColumn {
                     items(uiStates.data) { user ->
                         Card(
@@ -74,7 +74,7 @@ fun HomeScreenContent(
                 }
             }
 
-            is ApiStates.Error -> {
+            is UserListState.Error -> {
                 Text(uiStates.message)
             }
 
