@@ -20,7 +20,13 @@ class UserDetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<UserDetailState>(UserDetailState.Idle)
     val uiState: StateFlow<UserDetailState> = _uiState.asStateFlow()
 
-    fun getUserById(userId: Int) {
+    private var currentUserId: Int? = null
+
+    fun getUserById(userId: Int, forceRefresh: Boolean = false) {
+        if (!forceRefresh && currentUserId == userId && _uiState.value is UserDetailState.Success) {
+            return
+        }
+        currentUserId = userId
         viewModelScope.launch(Dispatchers.IO) {
             _uiState.value = UserDetailState.Loading
 
@@ -32,5 +38,9 @@ class UserDetailViewModel @Inject constructor(
                     _uiState.value = UserDetailState.Error(exception.message ?: "Unknown Error")
                 }
         }
+    }
+
+    fun retry(userId: Int) {
+        getUserById(userId, forceRefresh = true)
     }
 }

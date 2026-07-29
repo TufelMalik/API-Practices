@@ -15,17 +15,25 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val repository: UserRepository,
+    private val repository: UserRepository
 ) : ViewModel() {
 
-    private var _userListState: MutableStateFlow<UserListState> = MutableStateFlow(UserListState.Idle)
+    private val _userListState = MutableStateFlow<UserListState>(UserListState.Idle)
     val userListState: StateFlow<UserListState> = _userListState.asStateFlow()
+
+    init {
+        getAllUsers()
+    }
 
     fun getAllUsers() {
         viewModelScope.launch(Dispatchers.IO) {
-            repository.getAllUsers().collect { users ->
-                _userListState.update { users }
+            repository.getAllUsers().collect { state ->
+                _userListState.update { state }
             }
         }
+    }
+
+    fun refresh() {
+        getAllUsers()
     }
 }
